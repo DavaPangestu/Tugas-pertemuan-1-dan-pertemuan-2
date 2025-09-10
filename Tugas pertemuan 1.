@@ -1,0 +1,51 @@
+# Studi Kasus 1: Linear & Binary Search
+def linear_search(data, target):
+    for i in range(len(data)):
+        if data[i] == target:
+            return i
+    return -1
+
+def binary_search(data, target):
+    low, high = 0, len(data) - 1
+    while low <= high:
+        mid = (low + high) // 2
+        if data[mid] == target:
+            return mid
+        elif data[mid] < target:
+            low = mid + 1
+        else:
+            high = mid - 1
+    return -1
+
+katalog = list(range(1, 101))
+print("Linear Search:", linear_search(katalog, 73))
+print("Binary Search:", binary_search(katalog, 73))
+
+
+#Studi Kasus 2: BFS
+from collections import deque
+def bfs_shortest(graph, start, end):
+    visited = set()
+    queue = deque([[start]])
+    while queue:
+        path = queue.popleft()
+        node = path[-1]
+        if node == end:
+            return path
+        if node not in visited:
+            visited.add(node)
+            for next_node in graph[node]:
+                new_path = list(path)
+                new_path.append(next_node)
+                queue.append(new_path)
+    return None
+
+graph = {'A': ['B', 'C'], 'B': ['A', 'D', 'E'], 'C': ['A', 'F'], 'D': ['B'], 'E': ['B', 'F'], 'F': ['C', 'E']}
+print("Rute tercepat A -> F:", bfs_shortest(graph, 'A', 'F'))
+
+# Studi Kasus 3: Validasi NIM
+def validasi_nim(nim):
+    return len(nim) == 10 and nim.isdigit()
+
+print(validasi_nim("1234567890"))
+print(validasi_nim("abc1234567"))
