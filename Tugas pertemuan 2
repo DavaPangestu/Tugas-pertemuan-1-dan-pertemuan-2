@@ -1,0 +1,115 @@
+
+# Sesi 1 : Fungsi Dasar List
+def getFirst(myList):
+    if len(myList) > 0:
+        return myList[0]
+    else:
+        return None
+
+def getSecond(myList):
+    if len(myList) > 1:
+        return myList[1]
+    else:
+        return None
+
+def getLast(myList):
+    if len(myList) > 0:
+        return myList[-1]
+    else:
+        return None
+
+
+# Sesi 2 : Operasi pada List
+def getSum(myList):
+    total = 0
+    for i in myList:
+        total += i
+    return total
+
+def getKali(myList):
+    if len(myList) == 0:
+        return None
+    hasil = 1
+    for i in myList:
+        hasil *= i
+    return hasil
+
+def getBagi(myList):
+    if len(myList) == 0:
+        return None
+    hasil = myList[0]
+    for i in myList[1:]:
+        if i == 0:
+            return None
+        hasil = hasil / i
+    return hasil
+
+
+
+# Sesi 3 : Operasi Dua List
+def add_lists(list1, list2):
+    hasil = []
+    for i in range(min(len(list1), len(list2))):
+        hasil.append(list1[i] + list2[i])
+    return hasil
+
+def subtract_lists(list1, list2):
+    hasil = []
+    for i in range(min(len(list1), len(list2))):
+        hasil.append(list1[i] - list2[i])
+    return hasil
+
+def divide_lists(list1, list2):
+    hasil = []
+    for i in range(min(len(list1), len(list2))):
+        if list2[i] == 0:
+            hasil.append(None)
+        else:
+            hasil.append(list1[i] / list2[i])
+    return hasil
+
+
+
+# Sesi 4 : Operasi Himpunan
+def divide_sets_as_lists(set1, set2):
+    return divide_lists(list(set1), list(set2))
+
+def divide_sets_sorted(set1, set2):
+    return divide_lists(sorted(list(set1)), sorted(list(set2)))
+
+
+
+# Sesi 5 : Program Utama
+
+
+print("=== Program Latihan DAA ===")
+print("1. Operasi satu list")
+print("2. Operasi dua list")
+print("3. Operasi dua himpunan")
+
+pilih = input("Pilih menu (1/2/3): ")
+
+if pilih == "1":
+    data = list(map(int, input("Masukkan list angka: ").split()))
+    print("getFirst:", getFirst(data))
+    print("getSecond:", getSecond(data))
+    print("getLast:", getLast(data))
+    print("getSum:", getSum(data))
+    print("getKali:", getKali(data))
+    print("getBagi:", getBagi(data))
+
+elif pilih == "2":
+    data1 = list(map(int, input("Masukkan list pertama: ").split()))
+    data2 = list(map(int, input("Masukkan list kedua: ").split()))
+    print("Penjumlahan:", add_lists(data1, data2))
+    print("Pengurangan:", subtract_lists(data1, data2))
+    print("Pembagian:", divide_lists(data1, data2))
+
+elif pilih == "3":
+    data1 = set(map(int, input("Masukkan himpunan pertama: ").split()))
+    data2 = set(map(int, input("Masukkan himpunan kedua: ").split()))
+    print("Pembagian langsung:", divide_sets_as_lists(data1, data2))
+    print("Pembagian sorted:", divide_sets_sorted(data1, data2))
+
+else:
+    print("Pilihan tidak ada")
